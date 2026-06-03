@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI-Genius Security Module - Developer Dashboard</title>
+  
+  <!-- Modern clean typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="glow-backdrop"></div>
+  
+  <div class="container">
+    <header class="app-header">
+      <div class="header-logo-group">
+        <span class="logo-accent">AI</span>
+        <h1>Genius</h1>
+      </div>
+      <p class="header-subtitle">Stateless Authentication & Role-Based Access Control Subsystem</p>
+    </header>
+
+    <div class="dashboard-grid">
+      <!-- Left Column: Authenticate & Token Monitor -->
+      <div class="dashboard-column">
+        <!-- Credentials Card -->
+        <section class="dashboard-card card-glow-purple">
+          <h2 class="card-title">Access Authentication</h2>
+          <p class="card-desc">Select a preset profile below to populate credentials, or enter custom details to authenticate.</p>
+          
+          <div class="profile-selectors">
+            <button class="profile-btn" data-email="free@aigenius.com" data-password="FreeSecret123">
+              <span class="profile-role role-free">Free User</span>
+            </button>
+            <button class="profile-btn" data-email="premium@aigenius.com" data-password="PremiumSecret123">
+              <span class="profile-role role-premium">Premium User</span>
+            </button>
+            <button class="profile-btn" data-email="admin@aigenius.com" data-password="AdminSecret123">
+              <span class="profile-role role-admin">Admin</span>
+            </button>
+          </div>
+
+          <form id="login-form" class="auth-form">
+            <div class="form-group">
+              <label for="auth-email">Email Address</label>
+              <input type="email" id="auth-email" required placeholder="name@aigenius.com" autocomplete="email">
+            </div>
+            <div class="form-group">
+              <label for="auth-password">Password</label>
+              <input type="password" id="auth-password" required placeholder="Enter profile password" autocomplete="current-password">
+            </div>
+            <div class="form-actions">
+              <button type="submit" id="btn-login" class="btn btn-primary">Log In</button>
+              <button type="button" id="btn-logout" class="btn btn-secondary" disabled>Log Out</button>
+            </div>
+          </form>
+
+          <div class="session-status">
+            <span>Session Status:</span>
+            <span id="session-badge" class="badge badge-inactive">Unauthenticated</span>
+          </div>
+        </section>
+
+        <!-- Token Lifecycle Card -->
+        <section class="dashboard-card card-glow-blue">
+          <h2 class="card-title">Token Lifecycle Debugger</h2>
+          <p class="card-desc">Stateless tokens are stored in application memory. Simulated expiration and signature corruption controls allow validation of server-side middleware and silent refresh logic.</p>
+          
+          <div class="token-container">
+            <label>Access Token (Bearer Header)</label>
+            <div class="token-display-wrapper">
+              <div id="access-token-raw" class="token-display-box">No active session. Authenticate to generate token.</div>
+            </div>
+          </div>
+
+          <div class="token-controls">
+            <button id="btn-expire-token" class="btn btn-danger" disabled>Force Expire Token</button>
+            <button id="btn-tamper-token" class="btn btn-warning" disabled>Corrupt Signature</button>
+            <button id="btn-silent-refresh" class="btn btn-accent">Trigger Silent Refresh</button>
+          </div>
+
+          <div class="token-expiry-meter">
+            <div class="meter-label">
+              <span>Token Validity Status</span>
+              <span id="token-timer-text">No active token</span>
+            </div>
+            <div class="meter-bar-track">
+              <div id="token-timer-bar" class="meter-bar-fill" style="width: 0%"></div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Right Column: API Sandbox & Logs -->
+      <div class="dashboard-column">
+        <!-- Token Claims Decode Card -->
+        <section class="dashboard-card card-glow-cyan">
+          <h2 class="card-title">Decoded JWT Payload</h2>
+          <p class="card-desc">Cryptographically decoded contents of the current Access Token payload.</p>
+          <pre class="json-display"><code id="jwt-payload-decoded">{ "status": "No active session" }</code></pre>
+        </section>
+
+        <!-- API Testing Sandbox -->
+        <section class="dashboard-card card-glow-emerald">
+          <h2 class="card-title">API Sandbox Tester</h2>
+          <p class="card-desc">Execute requests to mock AI backend models. Server-side RBAC authorizes based on the Access Token role claim.</p>
+
+          <div class="sandbox-buttons">
+            <button id="btn-call-free" class="btn btn-sandbox">
+              <span class="method get">GET</span>
+              <span class="endpoint">/api/ai/free-model</span>
+            </button>
+            
+            <div class="sandbox-premium-group">
+              <button id="btn-call-premium" class="btn btn-sandbox">
+                <span class="method post">POST</span>
+                <span class="endpoint">/api/ai/premium-model</span>
+              </button>
+              <input type="text" id="premium-prompt" placeholder="Enter synthesis prompt here..." value="Optimize neural architecture for low latency.">
+            </div>
+
+            <button id="btn-call-purge" class="btn btn-sandbox">
+              <span class="method delete">DELETE</span>
+              <span class="endpoint">/api/ai/purge-cache</span>
+            </button>
+          </div>
+
+          <div class="response-container">
+            <div class="response-header">
+              <span>HTTP Status: <strong id="response-status-code">-</strong></span>
+              <span id="response-time" class="time-label">0ms</span>
+            </div>
+            <pre class="json-display"><code id="api-response-json">{ "status": "Awaiting sandbox request..." }</code></pre>
+          </div>
+        </section>
+
+        <!-- Live Network Activity Logs -->
+        <section class="dashboard-card card-glow-grey">
+          <h2 class="card-title">System Activity Logs</h2>
+          <div class="logs-header">
+            <p class="card-desc">Outgoing authentication and routing requests executed by the application client.</p>
+            <button id="btn-clear-logs" class="btn btn-text">Clear Console</button>
+          </div>
+          <div id="logs-stream" class="logs-box">
+            <div class="log-entry log-system">Console initialized. Awaiting user interaction.</div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
