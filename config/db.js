@@ -4,20 +4,20 @@ const bcrypt = require('bcryptjs');
 const users = [
   {
     id: 'user-admin-01',
-    email: 'admin@aigenius.com',
-    password: bcrypt.hashSync('AdminSecret123', 10),
+    email: 'umar.admin@gmail.com',
+    password: bcrypt.hashSync('umaradmin', 10),
     role: 'Admin'
   },
   {
     id: 'user-premium-02',
-    email: 'premium@aigenius.com',
-    password: bcrypt.hashSync('PremiumSecret123', 10),
+    email: 'umar123@gmail.com',
+    password: bcrypt.hashSync('umar123', 10),
     role: 'Premium_User'
   },
   {
     id: 'user-free-03',
-    email: 'free@aigenius.com',
-    password: bcrypt.hashSync('FreeSecret123', 10),
+    email: 'umar@gmail.com',
+    password: bcrypt.hashSync('umar', 10),
     role: 'Free_User'
   }
 ];
